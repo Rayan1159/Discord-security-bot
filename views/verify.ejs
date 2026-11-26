@@ -1,0 +1,61 @@
+<%- include('partials/head', { title: 'Verification' }) %>
+<h1 class="text-xl font-semibold">Server verification</h1>
+<p class="mt-2 text-sm text-zinc-400">Type the characters shown below to verify your account.</p>
+<div class="my-4 flex justify-center overflow-hidden rounded"><%- svg %></div>
+<% if (error) { %>
+<p class="mb-3 text-sm text-red-400"><%= error %></p>
+<% } %>
+<form method="POST" action="/verify/<%= token %>" class="flex flex-col gap-3">
+    <input
+        type="text"
+        name="captcha"
+        maxlength="6"
+        autocomplete="off"
+        required
+        autofocus
+        class="rounded border border-zinc-900 bg-zinc-700 p-2.5 text-center text-lg uppercase tracking-[0.3em] text-zinc-100 outline-none focus:border-indigo-500"
+    >
+    <input type="hidden" name="pow" id="pow">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+    <button
+        type="submit"
+        id="submit"
+        disabled
+        class="rounded bg-indigo-600 p-2.5 font-medium text-white transition-colors hover:bg-indigo-500 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+    >
+        Verify
+    </button>
+</form>
+<p id="status" class="mt-2 text-xs text-zinc-500">Running human check&hellip;</p>
+<script>
+(function () {
+    var challenge = "<%= powChallenge %>";
+    var mask = (1 << <%= powDifficultyBits %>) - 1;
+
+    function fnv1a(input) {
+        var hash = 0x811c9dc5;
+        for (var i = 0; i < input.length; i++) {
+            hash ^= input.charCodeAt(i);
+            hash = Math.imul(hash, 0x01000193);
+        }
+        return hash >>> 0;
+    }
+
+    var nonce = 0;
+    function solve() {
+        for (var i = 0; i < 5000; i++) {
+            if ((fnv1a(challenge + ":" + nonce) & mask) === 0) {
+                document.getElementById("pow").value = String(nonce);
+                document.getElementById("submit").disabled = false;
+                document.getElementById("status").textContent = "Human check complete.";
+                return;
+            }
+            nonce++;
+        }
+        setTimeout(solve, 0);
+    }
+
+    solve();
+})();
+</script>
+<%- include('partials/foot') %>
