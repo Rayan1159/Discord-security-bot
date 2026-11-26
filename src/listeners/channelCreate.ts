@@ -26,10 +26,10 @@ export class channelCreate extends Listener {
     if (!role) return;
 
     await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
-      ViewChannel: false
+      ViewChannel: true
     });
     await channel.permissionOverwrites.edit(role, {
-      ViewChannel: true
+      ViewChannel: false
     });
   }
 }

@@ -4,11 +4,12 @@ A Discord verification bot that makes new members prove they're human before the
 
 ## What it does
 
+- New members automatically get a `verification` role that hides the rest of the server from them
 - Members run `/verify` and get a private link (valid for 10 minutes)
 - The link opens a verification page with a randomly generated SVG captcha, plus a small proof-of-work puzzle that runs in the background to slow down bots
-- Brand new Discord accounts (younger than a few days) get rejected
+- Brand new Discord accounts (younger than 7 days) get rejected
 - Optional VPN/proxy detection using [proxycheck.io](https://proxycheck.io) — free up to 100 lookups a day without an API key
-- On success the member gets the verified role, which is what actually unlocks the rest of the server
+- On success the `verification` role is removed, which is what actually unlocks the rest of the server
 
 ## Commands
 
@@ -59,7 +60,7 @@ npm start
 1. `/verify` creates a one-time session token and DMs the user a link like `https://your-domain/verify/<token>`
 2. The page checks the account's age (from the Discord snowflake, no API call needed) and the visitor's IP against proxycheck.io
 3. The user solves the SVG captcha while their browser crunches a small proof-of-work challenge
-4. If everything passes, the bot hands out the verified role and they're in
+4. If everything passes, the bot removes the verification role and they're in
 
 Everything is stored in a local SQLite database via Sequelize — verified users, per-guild settings, and whether auto mode is on.
 

@@ -56,10 +56,10 @@ export async function configureChannelOverwrites(guild: Guild, role: Role) {
 
         try {
             await channel.permissionOverwrites.edit(guild.roles.everyone, {
-                ViewChannel: false
+                ViewChannel: true
             });
             await channel.permissionOverwrites.edit(role, {
-                ViewChannel: true
+                ViewChannel: false
             });
             configured += 1;
         } catch {

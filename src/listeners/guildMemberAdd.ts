@@ -1,6 +1,7 @@
 import { Listener } from "@sapphire/framework";
 import type { GuildMember } from "discord.js";
 
+import isVerified from "../utils/isVerified";
 import { VERIFICATION_ROLE_NAME } from "../utils/constants";
 
 export class guildMemberAdd extends Listener {
@@ -12,6 +13,8 @@ export class guildMemberAdd extends Listener {
   }
 
   public async run(member: GuildMember) {
+    if (await isVerified(member.id, member.guild.id)) return;
+
     const role = member.guild.roles.cache.find(
       (r) => r.name === VERIFICATION_ROLE_NAME
     );

@@ -157,9 +157,9 @@ verifyRouter.post("/verify/:token", async (req, res) => {
             throw new Error(`Verification role not found in guild ${session.guild_id}`);
         }
 
-        await member.roles.add(role);
+        await member.roles.remove(role);
     } catch (error) {
-        console.error("Failed to assign verification role:", error);
+        console.error("Failed to remove verification role:", error);
         res.status(500).render("message", {
             title: "Something went wrong",
             message: "Your verification could not be completed, please contact a server admin.",
