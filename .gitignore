@@ -1,7 +1,4 @@
 node_modules/
 .env
 db.sqlite
-<<<<<<< HEAD
 dist/
-=======
->>>>>>> 44f50318b41d25ec7ecbf70b7d00be0896a4ed92
