@@ -3,6 +3,8 @@ import { Server } from 'http';
 import path from 'path';
 import 'dotenv/config';
 
+import cors, { CorsOptions } from 'cors';
+
 import { verifyRouter } from './routes/verify';
 
 export const app: Express = express();
@@ -18,6 +20,18 @@ if (trustProxy) {
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(express.static(path.resolve('public')))
+
+const corsOptions: CorsOptions = {
+    origin: [
+        String(process.env.BASE_URL)
+    ],
+    methods: [
+        "GET", "POST"
+    ],
+    credentials: true
+}
+
+app.use(cors(corsOptions));
 
 app.use(verifyRouter)
 
