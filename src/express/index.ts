@@ -14,7 +14,7 @@ app.set('views', path.resolve('views'))
 
 const trustProxy = process.env.TRUST_PROXY;
 if (trustProxy) {
-    app.set('trust proxy', trustProxy === "true" ? true : trustProxy)
+    app.set('trust proxy', (trustProxy === "true") ? true : trustProxy)
 }
 
 app.use(express.json())
@@ -26,7 +26,7 @@ const corsOptions: CorsOptions = {
         String(process.env.BASE_URL)
     ],
     methods: [
-        "GET", "POST"
+        "GET",  "POST"
     ],
     credentials: true
 }
