@@ -47,6 +47,11 @@ npm start
 | `DB_STORAGE` | Where the SQLite database lives (default `./db.sqlite`) |
 | `VPN_DETECTION` | Set to `false` to skip VPN/proxy checks |
 | `PROXYCHECK_API_KEY` | Optional — raises the proxycheck.io daily limit from 100 to 1000 |
+| `ENVIRONMENT` | `dev` uses SQLite, `prod` uses MySQL |
+| `DB_NAME` | MySQL database name (only used when `ENVIRONMENT=prod`) |
+| `DB_USER` | MySQL username |
+| `DB_PASSWORD` | MySQL password |
+| `DB_HOST` | MySQL host |
 
 ### First run in a server
 
