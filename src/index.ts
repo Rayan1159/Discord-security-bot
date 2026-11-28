@@ -2,7 +2,7 @@ import { SapphireClient } from '@sapphire/framework';
 import { GatewayIntentBits } from 'discord.js';
 import { sequelize } from './database';
 
-import startWebServer  from "./express"
+import startWebServer from "./express"
 
 import './database/models/user';
 import './database/models/guild';
